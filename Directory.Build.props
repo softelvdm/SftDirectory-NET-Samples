@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <SftDirectoryNETBin Condition="'$(SftDirectoryNETBin)' == ''">$(MSBuildProgramFiles32)\Softelvdm\SftDirectory NET 3.0\Bin</SftDirectoryNETBin>
+  </PropertyGroup>
+</Project>

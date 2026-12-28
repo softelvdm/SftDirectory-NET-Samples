@@ -2,6 +2,7 @@ Imports System.Collections
 Imports System.IO
 Imports System.Linq
 Imports System.Reflection
+Imports System.Runtime.InteropServices
 Imports Softelvdm.SftDirectoryNET
 
 Public Class Form1
@@ -184,4 +185,52 @@ Public Class Form1
         DumpValues("SftDirectory3.DropDownClosed", e)
     End Sub
 
+    ' Windows Forms scales a ListView with its form, but not the widths of its columns.
+    Private Sub Form1_DpiChanged(ByVal sender As Object, ByVal e As DpiChangedEventArgs) Handles Me.DpiChanged
+        For Each column As ColumnHeader In ListView1.Columns
+            column.Width = CInt(Math.Round(column.Width * e.DeviceDpiNew / CSng(e.DeviceDpiOld)))
+        Next
+    End Sub
+
+    ' Windows Forms gives a ListView its new font without drawing it again.
+    Private Sub ListView1_DpiChangedAfterParent(ByVal sender As Object, ByVal e As EventArgs) Handles ListView1.DpiChangedAfterParent
+        ListView1.Invalidate(True)
+    End Sub
+
+    ' Windows Forms on .NET Framework lays out a form that opens on a monitor whose scaling differs from the primary monitor's
+    ' for the primary monitor and never scales it; the message it missed makes it scale for the monitor the window is on.
+    ' It is sent before the Load event, whose handlers can then measure texts in the scaled font.
+    Protected Overrides Sub OnLoad(e As EventArgs)
+        Dim dpi As Integer = CInt(GetDpiForWindow(Handle))
+        If dpi <> DeviceDpi Then
+            Dim factor As Single = dpi / CSng(DeviceDpi)
+            Dim size As Size = SizeFromClientSize(ClientSize)
+            Dim bounds As New RECT With {.left = Me.Left, .top = Me.Top, .right = Me.Left + CInt(Math.Round(size.Width * factor)), .bottom = Me.Top + CInt(Math.Round(size.Height * factor))}
+            SendMessage(Handle, WM_DPICHANGED, New IntPtr(dpi << 16 Or dpi), bounds)
+        End If
+        MyBase.OnLoad(e)
+    End Sub
+
+    ' The new window has the frame of its monitor, which leaves more or less room inside than the form was laid out for.
+    Protected Overrides Sub CreateHandle()
+        Dim client As Size = ClientSize
+        SuspendLayout()
+        MyBase.CreateHandle()
+        If GetDpiForWindow(Handle) <> DeviceDpi AndAlso WindowState = FormWindowState.Normal Then
+            Me.Size += client - ClientSize
+        End If
+        ResumeLayout()
+    End Sub
+
+    Private Const WM_DPICHANGED As Integer = &H2E0
+    <StructLayout(LayoutKind.Sequential)>
+    Private Structure RECT
+        Public left, top, right, bottom As Integer
+    End Structure
+    <DllImport("user32.dll")>
+    Private Shared Function GetDpiForWindow(hwnd As IntPtr) As UInteger
+    End Function
+    <DllImport("user32.dll")>
+    Private Shared Function SendMessage(hwnd As IntPtr, msg As Integer, wParam As IntPtr, ByRef lParam As RECT) As IntPtr
+    End Function
 End Class

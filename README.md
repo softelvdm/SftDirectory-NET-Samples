@@ -12,7 +12,7 @@ C# and VB.NET sample projects for **SftDirectory/NET 3.0**, Windows Forms folder
 - Every folder of the Windows shell namespace, drives, network places, libraries, the desktop and virtual folders, with the names, icons, overlays and type names File Explorer shows, read in the background and updated when other programs change them
 - Details with columns for any property of the Windows property system, small to extra large icons, tiles, and thumbnails of pictures, videos and documents
 - Three-state check boxes, wildcards and regular expressions for files and folders, and Back, Forward and Up with a history
-- Opening, copying and dragging out from the start; renaming, deleting, pasting, new folders and dropping each allowed by the application, through Windows with its progress dialogs and the Recycle Bin
+- Opening, copying and dragging out from the start. Renaming, deleting, pasting, new folders and dropping are each allowed by the application and go through Windows with its progress dialogs and the Recycle Bin
 - The control's own context menu with the commands the application allows, or the Windows context menu
 - `SftDirectoryAddressBar`, the address bar of File Explorer, and the dialogs `SftFolderDialog`, `SftOpenFileDialog` and `SftSaveFileDialog`, in which the application chooses the top folder, the columns, the filters and the texts
 - Texts in English, French, German and Spanish that can be switched while the application runs
@@ -32,7 +32,7 @@ The documentation's [Samples](https://softelvdm.com/Documentation/SftDirectory%2
 
 ## Building the samples
 
-1. Install SftDirectory/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftDirectory%20NET%203%200?ProductId=3144); the free trial works. Setup installs the controls in `C:\Program Files (x86)\Softelvdm\SftDirectory NET 3.0\Bin`, where the sample projects look for them.
+1. Install SftDirectory/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftDirectory%20NET%203%200?ProductId=3144). The free trial works. Setup installs the controls in `C:\Program Files (x86)\Softelvdm\SftDirectory NET 3.0\Bin`, where the sample projects look for them.
 2. Open a sample's `.sln` file in Visual Studio and run it.
 
 If the controls are installed in another folder, set the `SftDirectoryNETBin` environment variable to their `Bin` folder, or change the default in `Directory.Build.props`.
